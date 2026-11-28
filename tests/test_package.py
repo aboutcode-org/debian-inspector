@@ -51,6 +51,14 @@ class PackageTestCase(unittest.TestCase):
         )
         self.assertRaises(ValueError, package.DebArchive.from_filename, "python2.7.deb")
 
+    def test_get_nva_can_skip_version_validation(self):
+        filename = "gcc-bpf_14.3.0-10+_s390x.deb"
+        self.assertRaises(ValueError, package.get_nva, filename)
+        name, ver, arch = package.get_nva(filename, validate_version=False)
+        assert name == "gcc-bpf"
+        assert str(ver) == "14.3.0-10+"
+        assert arch == "s390x"
+
 
 V = version.Version.from_string
 

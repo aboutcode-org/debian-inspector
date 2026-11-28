@@ -123,10 +123,11 @@ class CodeMetadata(CodeArchive):
     """
 
 
-def get_nva(filename):
+def get_nva(filename, validate_version=True):
     """
     Return a tuple of (name string, Version object, archictecture string or
     None) parsed from the `filename` of .deb, .udeb, .orig or .debian archive..
+    Set ``validate_version`` to False to skip strict Debian version validation.
     """
     is_known = False
     if filename.endswith((".deb", ".udeb", ".dsc")):
@@ -160,7 +161,7 @@ def get_nva(filename):
     else:
         raise ValueError("Unknown Debian archive filename format: {}".format(filename))
 
-    return name, Version.from_string(evr), arch
+    return name, Version.from_string(evr, validate=validate_version), arch
 
 
 # TODO: simplify me

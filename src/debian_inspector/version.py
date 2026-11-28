@@ -125,18 +125,24 @@ class Version(object):
         return NotImplemented
 
     @classmethod
-    def from_string(cls, version):
-        if not version and not isinstance(version, str):
+    def from_string(cls, version, validate=True):
+        if not version or not isinstance(version, str):
             raise ValueError('Invalid version string: "{}"'.format(version))
         version = version.strip()
         if not version:
             raise ValueError('Invalid version string: "{}"'.format(version))
-        if not _is_valid_version(version):
+        if validate and not _is_valid_version(version):
             raise ValueError('Invalid version string: "{}"'.format(version))
 
         if ":" in version:
-            epoch, _, version = version.partition(":")
-            epoch = int(epoch)
+            epoch_str, _, rest = version.partition(":")
+            if epoch_str.isdigit():
+                epoch = int(epoch_str)
+                version = rest
+            elif validate:
+                raise ValueError('Invalid version string: "{}"'.format(version))
+            else:
+                epoch = 0
         else:
             epoch = 0
 
