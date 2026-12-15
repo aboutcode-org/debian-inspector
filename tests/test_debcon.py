@@ -66,6 +66,17 @@ class TestGetParagraphData(JsonTester):
         results = debcon.get_paragraph_data(test)
         assert results == {key.lower(): value}
 
+    def test_repeated_field_keeps_previous_distinct_values(self):
+        text = "Key: first\nOther: value\nkey: second\nKEY: first"
+        assert list(debcon.get_paragraph_data(text).items()) == [
+            ("key", "first\nsecond"),
+            ("other", "value"),
+        ]
+
+    def test_repeated_last_value_does_not_reset_merged_field(self):
+        text = "Key: first\nKey: second\nKey: second\nKey: third"
+        assert debcon.get_paragraph_data(text) == {"key": "first\nsecond\nthird"}
+
     def test_get_paragraph_data__merge_duplicate_keys(self):
         o1 = "some: val"
         kv1 = "key: value1"
