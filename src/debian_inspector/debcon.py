@@ -407,7 +407,7 @@ def split_in_paragraphs(text):
     Yield paragraphs from a `text` string that contains one or more paragraph
     separated by empty lines. Each paragraph is a string.
     """
-    for p in re.split(r"\n\n(?:[ \t]*\n)*", text or ""):
+    for p in re.split(r"\r?\n\r?\n(?:[ \t]*\r?\n)*", text or ""):
         if p:
             yield p
 

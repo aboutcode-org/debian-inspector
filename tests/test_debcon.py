@@ -151,6 +151,17 @@ License: GPL-3+
         expected = ["para1: test1", "para2: test2"]
         assert results == expected
 
+    def test_get_paragraphs_data_from_crlf_text(self):
+        text = "Package: first\r\nVersion: 1\r\n\r\nPackage: second\r\nVersion: 2\r\n"
+        assert list(debcon.get_paragraphs_data(text)) == [
+            {"package": "first", "version": "1"},
+            {"package": "second", "version": "2"},
+        ]
+
+    def test_split_in_paragraphs_with_mixed_line_endings(self):
+        text = "first\r\n\n \t\r\nsecond\n\r\nthird"
+        assert list(debcon.split_in_paragraphs(text)) == ["first", "second", "third"]
+
     def test_get_paragraphs_data_from_text__from_status_file(self):
         test_file = self.get_test_loc("debcon/status/simple_status")
         with open(test_file) as tf:
