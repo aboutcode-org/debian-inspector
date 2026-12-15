@@ -482,8 +482,9 @@ def get_paragraph_data(text, remove_pgp_signature=False):
         value = value.strip()
         if name in data:
             existing_values = data.get(name, "").splitlines()
-            if value not in existing_values:
-                value = "\n".join(existing_values + [value])
+            if value in existing_values:
+                continue
+            value = "\n".join(existing_values + [value])
         data[name] = value
 
     return data
