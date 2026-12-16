@@ -332,7 +332,7 @@ def collect_files(data):
     """
     files = {}
     for name, size, md5 in collect_file(data.get("files", [])):
-        f = File(md5, size, name)
+        f = File(name=name, size=size, md5=md5)
         files[name] = f
 
     for name, size, sha1 in collect_file(data.get("checksums-sha1", [])):
@@ -345,7 +345,7 @@ def collect_files(data):
         assert f.size == size
         f.sha256 = sha256
 
-    for name, size, sha512 in collect_file(data.get("checksums-v", [])):
+    for name, size, sha512 in collect_file(data.get("checksums-sha512", [])):
         f = files[name]
         assert f.size == size
         f.sha512 = sha512
