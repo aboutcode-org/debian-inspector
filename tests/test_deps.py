@@ -133,6 +133,12 @@ class DepsTestCase(unittest.TestCase):
         assert relationship_set.matches("python", "3.4")
         assert ["python"] == list(relationship_set.names)
 
+    def test_relationship_evaluation_with_tilde_version(self):
+        relationship = deps.parse_depends("python3 (>= 3.12~)").relationships[0]
+        assert relationship.matches("python3", "3.12.1-1")
+        assert relationship.matches("python3", "3.12~rc1-1")
+        assert not relationship.matches("python3", "3.11.2-1")
+
     def test_parse_depends_misc(self):
         dependencies = deps.parse_depends("python (>= 2.6), python (<< 3) | python (>= 3.4)")
         expected = deps.AndRelationships(

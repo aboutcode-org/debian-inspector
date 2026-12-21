@@ -121,6 +121,12 @@ class DebArchiveTestCase(unittest.TestCase):
         )
         assert debarch == expected
 
+    def test_get_nva_with_revision_ending_with_plus(self):
+        name, evr, arch = package.get_nva("gcc-bpf_14.3.0-10+_s390x.deb")
+        assert name == "gcc-bpf"
+        assert evr == version.Version(epoch=0, upstream="14.3.0", revision="10+")
+        assert arch == "s390x"
+
     def test_CodeArchive_from_filename(self):
         fn = "/var/cache/apt/archives/python2.7_2.7.3-0ubuntu3.4.orig.tar.gz"
         debarch = package.CodeArchive.from_filename(fn)

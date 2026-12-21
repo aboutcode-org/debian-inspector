@@ -167,7 +167,6 @@ class VersionTests(TestCase):
         a = parseversion("0:09azAZ.-+~:-0")
         assert dpkg_version_compare(a, b) == 0
 
-    @expectedFailure
     def test_version_parse_handles_invalid_chars_in_dpkg1(self):
         #  Test valid characters in revision.
         b = DPKG_VERSION_OBJECT(0, "0", "azAZ09.+~")
@@ -196,7 +195,6 @@ class VersionTests(TestCase):
         self.assertRaises(ValueError, parseversion, "0:0:0-0-0")
         self.assertRaises(ValueError, parseversion, "0:0-0:0-0")
         self.assertRaises(ValueError, parseversion, "0:09azAZ.-+~:-0")
-        self.assertRaises(ValueError, parseversion, "0:0-azAZ09.+~")
 
     def test_version_parse_exceptions(self):
         #  Test empty version.
