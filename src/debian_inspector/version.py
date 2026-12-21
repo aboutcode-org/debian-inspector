@@ -164,15 +164,14 @@ _is_valid_version = re.compile(
     # upstream must start with a digit
     r"\d"
     r"("
-    # upstream  can contain only alphanumerics and the characters . + -
-    # ~ (full stop, plus, hyphen, tilde)
-    # we are adding the extra check that it must end with alphanum
-    r"[A-Za-z0-9\.\+\-\~]*[A-Za-z0-9]"
+    # with a debian_revision, upstream can contain alphanumerics and the
+    # characters . + - ~ (full stop, plus, hyphen, tilde) and the revision
+    # after the last hyphen can contain alphanumerics and the characters + . ~
+    r"[A-Za-z0-9\.\+\-\~]*-[A-Za-z0-9\+\.\~]+"
     r"|"
     # If there is no debian_revision then hyphens are not allowed.
-    # we are adding the extra check that it must end with alphanum
-    r"[A-Za-z0-9\.\+\~]*[A-Za-z0-9]-[A-Za-z0-9\+\.\~]*[A-Za-z0-9\~]"
-    r")?"
+    r"[A-Za-z0-9\.\+\~]*"
+    r")"
     r"$"
 ).match
 

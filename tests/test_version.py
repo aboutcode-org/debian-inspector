@@ -56,6 +56,24 @@ class DebianVersionTest(TestCase):
     def test_Version_from_string_tilde(self):
         assert "0~" == Version.from_string("0.0.0+dfsg-0~").revision
 
+    def test_Version_from_string_accepts_versions_ending_with_tilde_or_plus(self):
+        # Debian Policy allows these characters anywhere after the first digit,
+        # and "~" suffixes are common in dependencies such as "python3 (>= 3.12~)"
+        assert (0, "3.12~", "0") == Version.from_string("3.12~").tuple()
+        assert (1, "2.0~", "0") == Version.from_string("1:2.0~").tuple()
+        assert (0, "1.0+", "0") == Version.from_string("1.0+").tuple()
+        assert (0, "14.3.0", "10+") == Version.from_string("14.3.0-10+").tuple()
+        assert (0, "1.0-1", "2") == Version.from_string("1.0-1-2").tuple()
+
+    def test_Version_from_string_rejects_invalid_versions(self):
+        for invalid in ["1.0-", "-1", "1:", "1.0_1", "1.0:1", "1.0 1", "1:a"]:
+            self.assertRaises(ValueError, Version.from_string, invalid)
+
+    def test_compare_versions_with_trailing_tilde(self):
+        assert compare_versions("3.12~", "3.12") < 0
+        assert compare_versions("3.12~", "3.12~rc1") < 0
+        assert compare_versions("3.12~", "3.11.9") > 0
+
     def test_get_non_digit_prefix(self):
         assert "" == get_non_digit_prefix("")
         assert "" == get_non_digit_prefix("0")
