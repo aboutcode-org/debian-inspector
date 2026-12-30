@@ -337,17 +337,20 @@ def collect_files(data):
 
     for name, size, sha1 in collect_file(data.get("checksums-sha1", [])):
         f = files[name]
-        assert f.size == size
+        if f.size != size:
+            raise ValueError(f"Size mismatch for {name!r}: {f.size} != {size}")
         f.sha1 = sha1
 
     for name, size, sha256 in collect_file(data.get("checksums-sha256", [])):
         f = files[name]
-        assert f.size == size
+        if f.size != size:
+            raise ValueError(f"Size mismatch for {name!r}: {f.size} != {size}")
         f.sha256 = sha256
 
     for name, size, sha512 in collect_file(data.get("checksums-v", [])):
         f = files[name]
-        assert f.size == size
+        if f.size != size:
+            raise ValueError(f"Size mismatch for {name!r}: {f.size} != {size}")
         f.sha512 = sha512
 
     return files
