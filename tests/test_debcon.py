@@ -8,6 +8,7 @@
 
 from os import path
 
+import pytest
 from test_utils import JsonTester  # NOQA
 
 from debian_inspector import debcon
@@ -353,3 +354,10 @@ class TestDebianFields(JsonTester):
         results = debcon.LineAndSpaceSeparatedField.from_value(test)
         assert results.values == [("some", "value"), ("some", "value"), ("some", "more")]
         assert results.dumps() == "some value\n some value\n some more"
+
+
+@pytest.mark.parametrize("field", ["checksums-sha1", "checksums-sha256"])
+def test_collect_files_rejects_size_mismatch(field):
+    data = {"files": "aaa 10 x.tar", field: "bbb 99 x.tar"}
+    with pytest.raises(ValueError, match="Size mismatch"):
+        debcon.collect_files(data)
