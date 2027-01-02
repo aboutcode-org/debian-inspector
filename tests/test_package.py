@@ -51,6 +51,17 @@ class PackageTestCase(unittest.TestCase):
         )
         self.assertRaises(ValueError, package.DebArchive.from_filename, "python2.7.deb")
 
+    def test_get_nva_supports_zstd(self):
+        name, ver, arch = package.get_nva("foo_1.0.orig.tar.zst")
+        assert name == "foo"
+        assert str(ver) == "1.0"
+        assert arch is None
+
+        name, ver, arch = package.get_nva("foo_1.0-1.debian.tar.zst")
+        assert name == "foo"
+        assert str(ver) == "1.0-1"
+        assert arch is None
+
 
 V = version.Version.from_string
 
