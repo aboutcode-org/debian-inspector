@@ -137,7 +137,7 @@ def get_nva(filename):
         basename, _, _ = filename.rpartition("_")
         is_known = True
 
-    elif filename.endswith((".tar.gz", ".tar.xz", ".tar.bz2", ".tar.lzma")):
+    elif filename.endswith((".tar.gz", ".tar.xz", ".tar.bz2", ".tar.lzma", ".tar.zst")):
         # A Format: 3.0 archive.
         # Note that we ignore the legacy .diff.gz files for Format: 1.0
         basename, _, _ = filename.rpartition(".tar.")
